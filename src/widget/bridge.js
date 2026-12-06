@@ -25,17 +25,29 @@ export function createWidgetBridge({ service, config }) {
   let activeParentOrigin = null;
 
   function resolveTargetOrigin(explicitOrigin) {
-    if (explicitOrigin && explicitOrigin !== 'null') return explicitOrigin;
-    if (activeParentOrigin && activeParentOrigin !== 'null') return activeParentOrigin;
+    if (explicitOrigin && explicitOrigin !== 'null' && isAllowedOrigin(explicitOrigin, config.allowedOrigins)) {
+      return explicitOrigin;
+    }
+    if (activeParentOrigin && activeParentOrigin !== 'null' && isAllowedOrigin(activeParentOrigin, config.allowedOrigins)) {
+      return activeParentOrigin;
+    }
+    if (config.preferredParentOrigin && isAllowedOrigin(config.preferredParentOrigin, config.allowedOrigins)) {
+      return config.preferredParentOrigin;
+    }
     if (config.allowedOrigins.length === 1 && config.allowedOrigins[0] !== '*') {
       return config.allowedOrigins[0];
     }
-    return '*';
+    if (config.allowedOrigins.includes('*')) {
+      return '*';
+    }
+    return config.allowedOrigins[0] || null;
   }
 
   function postToParent(type, payload, targetWindow = window.parent, targetOrigin = null) {
     if (!targetWindow || targetWindow === window) return;
-    targetWindow.postMessage({ type, payload }, resolveTargetOrigin(targetOrigin));
+    const resolvedOrigin = resolveTargetOrigin(targetOrigin);
+    if (!resolvedOrigin) return;
+    targetWindow.postMessage({ type, payload }, resolvedOrigin);
   }
 
   const unsubscribe = service.subscribe((status) => {

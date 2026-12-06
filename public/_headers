@@ -3,6 +3,7 @@
 */
 /*
   Cross-Origin-Resource-Policy: cross-origin
+  Content-Security-Policy: frame-ancestors 'self' https://fluentnova.site https://www.fluentnova.site
 
 /models/*
   Cache-Control: public, max-age=31536000, immutable

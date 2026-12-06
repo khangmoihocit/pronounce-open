@@ -17,13 +17,12 @@ npm run dev
 - Standalone demo: `http://127.0.0.1:8765/`
 - Embeddable iframe mode: `http://127.0.0.1:8765/?embed=1&theme=light`
 
-## Deploy (Cloudflare Pages / Static Hosting)
+## Deploy (Vercel / Cloudflare Pages / Static Hosting)
 
-1. Set environment variables (see `.env.example`):
-   - `VITE_MODEL_URL`: URL to `model_int8.onnx` (defaults to Hugging Face `OpenPronounce/wav2vec2-base-phones-en`; for best regional speed in production, upload `model_int8.onnx` to Cloudflare R2 and point `VITE_MODEL_URL` there).
-   - `VITE_ALLOWED_ORIGINS`: Comma-separated list of parent domains allowed to message the widget (e.g. `https://fluentnova.site`).
-   - `VITE_SOURCE_REPO_URL`: Public GitHub URL of your fork/deployment of this AGPL-3.0 widget.
-2. Build & deploy `dist/` (`npm run build`). `public/_headers` automatically configures `Cross-Origin-Resource-Policy: cross-origin` and immutable caching for `/models/*` and `/ort/*`.
+Zero-config deployment — no `.env` file or environment variables required (`src/widget/config.js` includes built-in defaults, and optional overrides like `?modelUrl=...`, `?sourceUrl=...`, `?parentOrigin=...` can be passed via URL query params):
+
+1. Build & deploy `dist/` (`npm ci && npm run build`).
+2. `vercel.json` (for Vercel) and `public/_headers` (for Cloudflare Pages) automatically configure `Cross-Origin-Resource-Policy: cross-origin`, CORS, and `immutable` caching for `/models/*` and `/ort/*`.
 
 ## `postMessage` Protocol
 
