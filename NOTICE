@@ -1,0 +1,32 @@
+pronounce-widget
+Copyright (c) 2026 FluentNova Contributors
+Based on OpenPronounce (Copyright (c) 2025-2026 Jean-François Lépine), licensed under AGPL-3.0-or-later.
+
+Third-party components and models used or bundled:
+
+1. OpenPronounce (JavaScript read-speech port & English scoring models)
+   https://github.com/OpenPronounce/OpenPronounce
+   License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)
+   See LICENSE.
+
+2. CMUdict (The Carnegie Mellon University Pronouncing Dictionary)
+   public/models/cmudict.txt.gz
+   Copyright (C) 1993-2015 Carnegie Mellon University.
+   License: BSD-style licence (see public/models/cmudict.LICENSE).
+
+3. Britfone v3.0.1 (British English Pronunciation Dictionary)
+   public/models/britfone.txt.gz
+   Copyright (c) 2017 Jose Llarena.
+   License: MIT License (see public/models/britfone.LICENSE).
+
+4. English GOP / Scorer models (public/models/word_mdd_en.json, scorer_en.json, word_missing_generic.json)
+   Trained on speechocean762 (Zhang et al., 2021), CC BY 4.0 (https://www.openslr.org/101/).
+   Distributed under the same AGPL-3.0-or-later licence as OpenPronounce.
+
+5. Distilled student phoneme ONNX model (downloaded on demand by the user's browser)
+   OpenPronounce/wav2vec2-base-phones-en (onnx/model_int8.onnx, ~123 MB)
+   https://huggingface.co/OpenPronounce/wav2vec2-base-phones-en
+
+6. ONNX Runtime Web
+   https://github.com/microsoft/onnxruntime
+   License: MIT License

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pronounce Widget · OpenPronounce Browser Engine</title>
+  <link rel="stylesheet" href="/src/widget/styles.css" />
+</head>
+<body>
+  <!-- Compact Embed Bar (?embed=1) -->
+  <div id="embed-root" class="embed-shell" hidden>
+    <div class="embed-bar">
+      <div class="embed-left">
+        <span id="embed-dot" class="status-dot" data-state="idle"></span>
+        <div class="embed-text-group">
+          <div id="embed-title" class="embed-title">AI Chấm phát âm (Offline)</div>
+          <div id="embed-subtitle" class="embed-subtitle">Tải model student.int8.onnx (~123 MB) một lần để chấm từng âm vị.</div>
+        </div>
+      </div>
+
+      <div class="embed-actions">
+        <button id="embed-load-btn" type="button" class="btn-primary">Tải Model (123 MB)</button>
+        <button id="embed-clear-btn" type="button" class="btn-ghost" hidden title="Xóa model khỏi bộ nhớ đệm trình duyệt">Xóa cache</button>
+        <a id="embed-source-link" class="agpl-link" target="_blank" rel="noopener noreferrer">AGPL-3.0 Source</a>
+      </div>
+    </div>
+    <div id="embed-progress-wrap" class="progress-track" hidden>
+      <div id="embed-progress-bar" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Standalone Demo / Debug Mode -->
+  <main id="standalone-root" class="standalone-shell" hidden>
+    <header class="standalone-header">
+      <div>
+        <h1>OpenPronounce Browser Widget</h1>
+        <p class="lede">Chấm phát âm tiếng Anh từng âm vị trực tiếp trên trình duyệt bằng <code>student.int8.onnx</code> (123 MB). Âm thanh không rời khỏi máy của bạn.</p>
+      </div>
+      <a id="standalone-source-link" class="agpl-pill" target="_blank" rel="noopener noreferrer">Mã nguồn AGPL-3.0</a>
+    </header>
+
+    <section class="card">
+      <div class="model-row">
+        <div class="model-info">
+          <div class="model-heading">
+            <span id="standalone-dot" class="status-dot" data-state="idle"></span>
+            <strong id="standalone-status-title">Chưa tải model AI</strong>
+          </div>
+          <p id="standalone-status-desc" class="muted">Bấm nút bên cạnh để tải và lưu cache <code>student.int8.onnx</code> (~123 MB) vào trình duyệt.</p>
+        </div>
+        <div class="model-buttons">
+          <button id="standalone-load-btn" type="button" class="btn-primary">Tải Model (123 MB)</button>
+          <button id="standalone-clear-btn" type="button" class="btn-ghost" hidden>Xóa cache</button>
+        </div>
+      </div>
+      <div id="standalone-progress-wrap" class="progress-track" hidden>
+        <div id="standalone-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <label for="sentence-input" class="field-label">Câu tiếng Anh mẫu (Read Speech)</label>
+      <input id="sentence-input" class="text-input" type="text" value="The quick brown fox jumps over the lazy dog" autocomplete="off" spellcheck="false" />
+      <div id="example-chips" class="chips"></div>
+    </section>
+
+    <section class="card">
+      <div class="controls-row">
+        <button id="record-btn" type="button" class="btn-primary" disabled>Ghi âm</button>
+        <select id="accent-select" class="accent-select" aria-label="Accent">
+          <option value="us">US (Anh-Mỹ)</option>
+          <option value="uk">UK (Anh-Anh)</option>
+        </select>
+        <label class="file-label">
+          hoặc chọn file audio
+          <input id="file-input" type="file" accept="audio/*" disabled />
+        </label>
+      </div>
+      <p id="assess-status" class="muted status-note">Hãy tải model để bắt đầu chấm phát âm.</p>
+    </section>
+
+    <section id="result-card" class="card" hidden>
+      <div class="score-header">
+        <div id="score-total" class="score-big">0</div>
+        <div class="score-dims">
+          <span>Accuracy <strong id="score-accuracy">-</strong></span>
+          <span>Fluency <strong id="score-fluency">-</strong></span>
+          <span>Prosody <strong id="score-prosodic">-</strong></span>
+        </div>
+      </div>
+      <div id="result-reasons" class="warn-box" hidden></div>
+      <div id="result-words" class="words-line"></div>
+      <div id="result-details" class="details-list"></div>
+      <div id="result-timing" class="muted timing-note"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/widget/main.js"></script>
+</body>
+</html>

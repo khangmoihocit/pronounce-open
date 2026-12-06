@@ -1,0 +1,25 @@
+{
+  "name": "pronounce-widget",
+  "version": "1.0.0",
+  "private": false,
+  "license": "AGPL-3.0-or-later",
+  "description": "Embeddable English read-speech pronunciation assessment iframe widget powered by OpenPronounce and ONNX Runtime Web (student.int8.onnx).",
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "postinstall": "node scripts/prepare-assets.mjs --ort-only",
+    "dev": "vite --port 8765",
+    "build": "vite build",
+    "preview": "vite preview --port 8765",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.22.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
