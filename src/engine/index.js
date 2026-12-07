@@ -40,7 +40,7 @@ async function gunzipText(response) {
   return new TextDecoder().decode(bytes);
 }
 
-const MAX_ASSESS_SECONDS = 25;
+const MAX_ASSESS_SECONDS = 60;
 const MAX_ASSESS_SAMPLES = MAX_ASSESS_SECONDS * 16000;
 
 /** Run the phone model: ``{logp, hidden}`` for a 16 kHz waveform. */
